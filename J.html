@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Fariah 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #1a0026, #330033);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* ⭐ Etoiles */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+.container {
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 { font-size: 40px; }
+p { font-size: 20px; margin-top: 20px; }
+
+.date { margin-top: 15px; font-style: italic; }
+
+.counter {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.buttons { margin-top: 40px; }
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes { background-color: #00ff88; color: black; }
+.no { background-color: red; color: white; position: relative; }
+
+button:hover { transform: scale(1.1); }
+
+#response {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ❤️ Coeurs qui tombent */
+.heart {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); opacity: 0; }
+}
+
+/* 💥 Explosion */
+.explode {
+    position: absolute;
+    font-size: 25px;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 Fariah 💖</h1>
+
+    <p>
+        Depuis le 11 octobre 2025, ma vie est devenue plus belle grâce à toi.
+        Chaque sourire, chaque moment passé avec toi est un trésor.
+        Tu es mon bonheur, ma paix et mon plus beau cadeau.
+    </p>
+
+    <div class="date">
+        Notre histoire a commencé le 11 octobre 2025 💕
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <h2 style="margin-top:40px;">💌 Veux-tu être ma Valentine ? 💌</h2>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">OUI 💖</button>
+        <button class="no" onmouseover="moveButton()">NON 😢</button>
+    </div>
+
+    <div id="response"></div>
+</div>
+
+<script>
+
+/* ⭐ Création étoiles */
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = Math.random() * 3 + 1 + "s";
+    document.body.appendChild(star);
+}
+
+/* ⏳ Compteur exact */
+function updateCounter() {
+    const startDate = new Date("2025-10-11T00:00:00");
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("counter").innerHTML =
+        "⏳ Ensemble depuis : " +
+        days + " jours " +
+        hours + " heures " +
+        minutes + " minutes " +
+        seconds + " secondes 💖";
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+/* ❤️ Coeurs qui tombent */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+/* 💥 Explosion */
+function explodeHearts() {
+    for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("explode");
+        heart.innerHTML = "💖";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        const x = (Math.random() - 0.5) * 800 + "px";
+        const y = (Math.random() - 0.5) * 800 + "px";
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+function sayYes() {
+    document.getElementById("response").innerHTML =
+    "🥰 Tu viens de faire de moi l’homme le plus heureux du monde ! Je t’aime infiniment Fariah 💖✨";
+    explodeHearts();
+}
+
+function moveButton() {
+    let btn = document.querySelector(".no");
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+
+</script>
+
+</body>
+</html>
